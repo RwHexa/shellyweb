@@ -31,7 +31,7 @@ Repository wird unter einer öffentlichen URL erreichbar.
 - Maximal 1 GB Repository-Größe, 100 GB Bandbreite/Monat
 
 > 💡 **Wichtig:** Die App selbst kann durchaus mit Server-Diensten kommunizieren
-> (wie HiveMQ Cloud bei SmartHomeRw) – nur die App-Dateien selbst sind statisch.
+> (wie der MQTT-Broker EMQX Serverless bei SmartHomeRw) – nur die App-Dateien selbst sind statisch.
 
 ---
 
@@ -240,7 +240,7 @@ Konvention: Alle Dateinamen klein, mit Bindestrich getrennt:
 - Auch nicht in JavaScript-Dateien (sind öffentlich lesbar!)
 - Repository ist **public** – jeder kann den Code sehen
 
-> 💡 **SmartHomeRw-Beispiel:** Die HiveMQ-Zugangsdaten werden vom Nutzer
+> 💡 **SmartHomeRw-Beispiel:** Die Broker-Zugangsdaten (EMQX) werden vom Nutzer
 > selbst eingegeben und nur in seinem Browser-localStorage gespeichert –
 > nie im Repository.
 
@@ -285,7 +285,7 @@ Aber: für **persönliche Projekte ist `*.github.io` völlig ausreichend!**
                      │ MQTT über WebSocket (WSS)
                      ↓
 ┌──────────────────────────────────────────────────────────┐
-│                   HiveMQ Cloud                           │
+│                   EMQX Serverless                        │
 │              (separater Service, kostenlos)              │
 └────────────────────┬─────────────────────────────────────┘
                      │
@@ -298,7 +298,7 @@ Aber: für **persönliche Projekte ist `*.github.io` völlig ausreichend!**
 ```
 
 GitHub Pages liefert **nur** die statischen App-Dateien aus.
-Die Live-Kommunikation läuft über HiveMQ und der Browser direkt zum Shelly.
+Die Live-Kommunikation läuft vom Browser über den MQTT-Broker (EMQX) zum Shelly.
 
 ---
 
@@ -310,7 +310,7 @@ Die Live-Kommunikation läuft über HiveMQ und der Browser direkt zum Shelly.
 | GitHub Pages Hosting | Kostenlos |
 | `*.github.io` Subdomain | Kostenlos |
 | HTTPS-Zertifikat | Kostenlos (automatisch) |
-| HiveMQ Cloud (Free Tier) | Kostenlos (bis 100 Connections) |
+| EMQX Serverless | Kostenlos (1 Mio. Session-Minuten/Monat) |
 | Shelly Gen3 Hardware | Einmalig ~20-30€ |
 | **Gesamtkosten Hosting** | **0,00 €** |
 
