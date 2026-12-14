@@ -1,6 +1,10 @@
 # 🏠 SmartHomeRw
 
-> Browserbasierte Smart-Home-Steuerung für **Shelly Gen3** Geräte über **MQTT** und **HiveMQ Cloud** — mit interaktivem Wohnungs-Grundriss
+> Browserbasierte Smart-Home-Steuerung für **Shelly Gen3** Geräte über **MQTT** und **EMQX Serverless** — mit interaktivem Wohnungs-Grundriss
+
+> 🔄 **Dezember 2026:** Broker-Umzug von HiveMQ Cloud zu EMQX Serverless, da HiveMQ sein
+> Serverless-Angebot zum 31.12.2026 einstellt. Die App läuft ohne Code-Änderung weiter,
+> nur die Zugangsdaten ändern sich. Details: [EMQX-UMZUG.md](EMQX-UMZUG.md)
 
 Eine moderne, plattformübergreifende Web-App zur Fernsteuerung und Überwachung
 von Shelly-Smart-Home-Geräten. Zwei Ansichten: klassische Steuerung mit Status-Karten
@@ -14,7 +18,7 @@ und auf Android-Browser(Handy) ohne Installation.**
 ## ✨ Features
 
 ### Steuerungs-Seite (`Project1.html`)
-- 🔐 **HiveMQ Cloud** Verbindung via WebSocket (WSS, TLS-verschlüsselt)
+- 🔐 **MQTT-Broker in der Cloud** (EMQX Serverless, früher HiveMQ Cloud) via WebSocket (WSS, TLS-verschlüsselt)
 - 📊 **Live-Messwerte:** Leistung · Spannung · Strom · Verbrauch
 - 💡 **Ein/Aus schalten** mit Echtzeit-Statusanzeige
 - ➕ **Mehrere Geräte** verwaltbar
@@ -64,10 +68,10 @@ und auf Android-Browser(Handy) ohne Installation.**
                └─────────► localStorage ◄─────────┘
                        (Host, User, Pass, Devices)
 
-                              ↕ WSS Port 8884
+                              ↕ WSS Port 8084 (/mqtt)
 
                     ┌─────────────────────┐
-                    │  HiveMQ Cloud       │
+                    │  EMQX Serverless    │
                     │  MQTT Broker (TLS)  │
                     └──────────┬──────────┘
                                │
@@ -116,7 +120,7 @@ Einfach im Browser öffnen:
 
 **[https://rwhexa.github.io/shellyweb/Project1.html](https://rwhexa.github.io/shellyweb/Project1.html)**
 
-1. Tab **VERBINDUNG** → HiveMQ-Zugangsdaten eintragen
+1. Tab **VERBINDUNG** → EMQX-Zugangsdaten eintragen (Host, **Port 8084**, Benutzer, Passwort)
 2. **VERBINDEN** klicken
 3. Tab **GERÄTE** → Shelly Device-ID hinzufügen
 4. Status erscheint sofort, schalten und überwachen
@@ -151,12 +155,28 @@ Einfach im Browser öffnen:
 
 ---
 
-## ⚙️ HiveMQ Cloud konfigurieren
+## ⚙️ EMQX Serverless konfigurieren
 
-1. Account anlegen auf [hivemq.cloud](https://www.hivemq.cloud/) (kostenlos)
+1. Account anlegen auf [emqx.com](https://www.emqx.com/) → EMQX Cloud → **Serverless** (kostenloses Kontingent)
+2. Deployment erstellen (Region Europe / AWS eu-central-1) → Adresse notieren
+3. **Access Control → Authentication:** Benutzer und Passwort anlegen
+4. In der App: Host = Adresse, **Port WSS = 8084** (nicht 8884 wie bei HiveMQ)
+5. Im Shelly-Gerät MQTT auf den EMQX-Server konfigurieren (Port 8883, Connection type **Default TLS**)
+
+Schritt-für-Schritt-Anleitung inkl. Bewegungsmelder und Testmöglichkeiten: [EMQX-UMZUG.md](EMQX-UMZUG.md)
+
+> ℹ️ Die App zeigt im Tab VERBINDUNG noch die HiveMQ-Beschriftung und schlägt Port 8884 vor.
+> Für EMQX den Port auf **8084** ändern – sonst ist keine Anpassung nötig.
+
+<details>
+<summary>Bis 31.12.2026: HiveMQ Cloud (alt)</summary>
+
+1. Account anlegen auf [hivemq.cloud](https://www.hivemq.cloud/)
 2. Cluster erstellen → Hostname, Benutzer, Passwort notieren
-3. **Wichtig:** Im Cluster den **WebSocket Listener (Port 8884)** aktivieren
+3. Im Cluster den **WebSocket Listener (Port 8884)** aktivieren
 4. Im Shelly-Gerät MQTT auf den HiveMQ-Server konfigurieren (Port 8883, TLS)
+
+</details>
 
 ---
 
@@ -227,7 +247,7 @@ Vollständige Bug-Diagnose und Lösungswege siehe [CHANGELOG.md](CHANGELOG.md).
 - **Pure HTML/JavaScript** (Grundriss-Seite)
 - **Sprache:** Object Pascal (kompiliert zu JavaScript via pas2js)
 - **MQTT-Library:** [MQTT.js](https://github.com/mqttjs/MQTT.js) (CDN)
-- **Broker:** HiveMQ Cloud
+- **Broker:** EMQX Serverless (bis Dezember 2026: HiveMQ Cloud)
 - **Hardware:** Shelly 1PM Mini Gen3
 - **Hosting:** GitHub Pages
 - **Fonts:** Rajdhani (UI), JetBrains Mono (Daten)

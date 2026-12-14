@@ -1,7 +1,31 @@
 # Changelog – SmartHomeRw (Shelly Controller)
 
 Browserbasierte Anwendung zur Steuerung von Shelly Gen3 Geräten via MQTT
-über HiveMQ Cloud. Läuft im Desktop- und Android-Browser.
+über EMQX Serverless (bis Dezember 2026: HiveMQ Cloud). Läuft im Desktop- und Android-Browser.
+
+---
+
+## [Broker-Umzug] – 14.12.2026
+
+### Geändert (Betrieb, kein Code)
+- **MQTT-Broker gewechselt:** HiveMQ Cloud → **EMQX Serverless** (AWS eu-central-1)
+  - Anlass: HiveMQ stellt Serverless (Free/PAYG) zum 31.12.2026 ein
+  - WebSocket-Port jetzt **8084** statt 8884, Pfad weiterhin `/mqtt`; Shellys weiter Port 8883 mit „Default TLS“
+  - App ist broker-neutral (`wss://<Host>:<Port>/mqtt` aus dem Tab VERBINDUNG) – **keine Code-Änderung nötig**
+- **Shelly BLU Motion** an den neuen Shelly 1PM Mini Gen3 gekoppelt; Zutritt-Erkennung in `wohnung.html` funktioniert unverändert
+
+### Getestet
+- Shelly 1PM Mini Gen3 über EMQX: online, Spannung/Frequenz per `NotifyStatus`
+- Steuerungs-Seite: Verbinden, Schalten ein/aus, Messwerte
+- Grundriss-Seite: „Bewegung erkannt“ vom BLU Motion
+
+### Dokumentation
+- Neu: [EMQX-UMZUG.md](EMQX-UMZUG.md) – Einrichtung, Shelly-Einstellungen, Bewegungsmelder, Test-Topics, Stolpersteine
+- README und GITHUB-PAGES-DEPLOYMENT.md auf EMQX aktualisiert
+
+### Offen
+- Port-Vorgabe 8884 und HiveMQ-Texte in `Unit1.pas`/`Unit1.html`/`wohnung.html` auf EMQX umstellen
+- RPC-Antwort-Topic prüfen (App abonniert `…/rpc/reply`, Shelly antwortet laut Doku auf `<src>/rpc`)
 
 ---
 
