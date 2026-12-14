@@ -1,6 +1,7 @@
-# 🏠 SmartHomeRw
+# 🏠 SmartHomeRw & Zutritt-Kontrolle
 
 > Browserbasierte Smart-Home-Steuerung für **Shelly Gen3** Geräte über **MQTT** und **EMQX Serverless** — mit interaktivem Wohnungs-Grundriss
+- Zutritt-Überwachung
 
 > 🔄 **Dezember 2026:** Broker-Umzug von HiveMQ Cloud zu EMQX Serverless, da HiveMQ sein
 > Serverless-Angebot zum 31.12.2026 einstellt. Die App läuft ohne Code-Änderung weiter,
